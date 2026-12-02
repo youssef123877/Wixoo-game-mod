@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WixooMODS — مودات GTA وتحميل الألعاب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d14;--bg2:#121624;--card:#161b2c;--line:#252b42;--tx:#e9ecf5;--mut:#8b93ad;--ac:#ff8a00;--ac2:#00d4ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(180deg,#0f1322,#0b0d14);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.5rem}
+.logo i{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--ac),#ff3d6e);display:grid;place-items:center;font-style:normal;font-size:1.2rem;font-weight:800;color:#111;box-shadow:0 0 18px #ff8a0066}
+.logo b{color:var(--ac)}
+.search{flex:1;min-width:200px;display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.search input{flex:1;background:none;border:0;color:var(--tx);padding:10px 14px;font:inherit;outline:none}
+.search button{background:var(--ac);border:0;color:#111;padding:0 18px;font-weight:800}
+nav{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;background:var(--bg2);border:1px solid var(--line);color:var(--mut);padding:7px 16px;border-radius:999px;font-weight:600;font-size:.92rem;transition:.2s}
+nav button:hover{color:var(--tx);border-color:var(--ac)}
+nav button.on{background:var(--ac);color:#111;border-color:var(--ac)}
+.hero{margin:22px 0;border-radius:18px;padding:34px 30px;background:radial-gradient(600px 200px at 85% 0,#ff3d6e33,transparent),radial-gradient(500px 250px at 10% 100%,#00d4ff22,transparent),var(--bg2);border:1px solid var(--line)}
+.hero h1{font-size:clamp(1.5rem,3.6vw,2.4rem);font-weight:800;line-height:1.35}
+.hero h1 span{color:var(--ac)}
+.hero p{color:var(--mut);margin-top:8px;max-width:620px}
+.main{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start;margin-bottom:30px}
+.sec-t{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:800;margin-bottom:14px}
+.sec-t::before{content:"";width:5px;height:22px;background:var(--ac);border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);border-color:var(--ac);box-shadow:0 10px 30px #0008}
+.thumb{aspect-ratio:1365/768;position:relative;background:var(--bg2)}
+.thumb img,.ph{width:100%;height:100%;display:block;object-fit:cover}
+.ph{display:grid;place-items:center;color:#ffffff88;font-size:.85rem;background:repeating-linear-gradient(45deg,#171c2e,#171c2e 12px,#1b2136 12px,#1b2136 24px)}
+.badge{position:absolute;top:10px;right:10px;background:#000a;backdrop-filter:blur(4px);padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:600}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{font-size:1rem;line-height:1.45}
+.meta{display:flex;gap:12px;color:var(--mut);font-size:.8rem;flex-wrap:wrap}
+.cb p{color:var(--mut);font-size:.85rem;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:.72rem;background:#ff8a001f;color:var(--ac);padding:1px 9px;border-radius:6px}
+.tags span+span{background:#00d4ff1c;color:var(--ac2)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:50px 0}
+.pager{display:flex;gap:6px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.pager button{min-width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font-weight:600}
+.pager button.on{background:var(--ac);color:#111;border-color:var(--ac)}
+aside .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
+.top-item{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.top-item:last-child{border:0}
+.top-item .n{width:26px;height:26px;border-radius:8px;background:var(--bg2);display:grid;place-items:center;font-weight:800;color:var(--ac);font-size:.85rem;flex:none}
+.top-item .th{width:72px;height:40.5px;border-radius:8px;overflow:hidden;flex:none;background:var(--bg2)}
+.top-item .th .ph{font-size:0}
+.top-item h4{font-size:.86rem;line-height:1.4}
+.top-item small{color:var(--mut)}
+.cats{display:flex;flex-direction:column;gap:2px}
+.cats button{display:flex;justify-content:space-between;background:none;border:0;color:var(--tx);padding:8px 10px;border-radius:8px;font-size:.92rem}
+.cats button:hover{background:var(--bg2);color:var(--ac)}
+.cats em{font-style:normal;color:var(--mut);font-size:.8rem}
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:26px 0;color:var(--mut);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.links{display:flex;gap:16px}
+.ov{position:fixed;inset:0;background:#000c;z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
+.ov.on{display:flex}
+.md{background:var(--bg2);border:1px solid var(--line);border-radius:18px;max-width:760px;width:100%;position:relative;overflow:hidden}
+.md .x{position:absolute;top:10px;left:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:1.1rem}
+.md .hd{aspect-ratio:1365/768;background:var(--bg2)}
+.md .bd{padding:20px 22px 24px}
+.md h2{font-size:1.4rem;margin-bottom:6px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.82rem;color:var(--mut)}
+.info b{display:block;color:var(--tx);font-size:.95rem}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border:0;border-radius:12px;padding:11px 22px;font-weight:800;font-size:1rem;display:inline-block}
+.btn.p{background:linear-gradient(135deg,var(--ac),#ff5a1f);color:#111}
+.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--line)}
+@media(max-width:900px){.main{grid-template-columns:1fr}.hero{padding:24px 18px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#" onclick="setCat('all');return false"><i>W</i><span dir="ltr">Wixoo<b>MODS</b></span></a>
+      <form class="search" onsubmit="event.preventDefault();doSearch()">
+        <input id="q" placeholder="ابحث عن مود أو لعبة…" autocomplete="off">
+        <button>بحث</button>
+      </form>
+    </div>
+    <nav id="nav"></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>أحدث <span>مودات GTA</span> وروابط <span>تحميل الألعاب</span></h1>
+    <p>مودات لجميع أجزاء سلسلة GTA، وروابط تحميل ألعاب مختارة.</p>
+  </section>
+
+  <div class="main">
+    <main>
+      <div class="sec-t" id="secT">أحدث الإضافات</div>
+      <div class="grid" id="grid"></div>
+      <div class="pager" id="pager"></div>
+    </main>
+    <aside>
+      <div class="box">
+        <div class="sec-t">الأكثر تحميلاً</div>
+        <div id="top"></div>
+      </div>
+      <div class="box">
+        <div class="sec-t">الأقسام</div>
+        <div class="cats" id="cats"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 WixooMODS — جميع الحقوق محفوظة</div>
+    <div class="links"><a href="#">اتصل بنا</a><a href="#">سياسة الخصوصية</a></div>
+  </div>
+</footer>
+
+<div class="ov" id="ov" onclick="if(event.target===this)closeM()">
+  <div class="md" id="md"></div>
+</div>
+
+<script>
+/* ============================================================
+   عدّل هذه القائمة لإضافة محتواك:
+   img  = رابط الصورة التي ستضعها أنت (اتركه '' لإظهار مكان فارغ)
+   link = رابط التحميل الذي ستضعه أنت
+   ============================================================ */
+var CATS=[
+ {id:'all',n:'الكل'},
+ {id:'gta5',n:'GTA V'},{id:'gta4',n:'GTA IV'},{id:'sa',n:'GTA San Andreas'},{id:'vc',n:'GTA Vice City'},{id:'gta3',n:'GTA III'},
+ {id:'games',n:'تحميل الألعاب'}
+];
+var ITEMS=[
+ {t:'تحميل GTA 5 LITE نسخة PORT ',c:'games',img:'https://cdn.phototourl.com/anon/2026-12-02-3eb17f3c-f1b1-493c-a126-d56ca0157119.jpg',link:'https://link-center.net/11067512/NFlasEvrMdUK',lbl:'تحميل APK',link2:'https://link-hub.net/11067512/lprekLtbvdAv',lbl2:'تحميل DATA',v:14500,d:'قبل 3 أيام',s:'8 GB',ver:'1.4',desc:`📥 وأخيراً! الحلم يتحول إلى حقيقة: تجربة GTA 5 LITE نسخة Port الأسطورية على هاتفك الأندرويد بحجم خيالي!
+
+هل حلمت يوماً بتشغيل لعبة Grand Theft Auto V بالكامل على هاتفك الذكي دون الحاجة إلى جهاز كمبيوتر ضخم أو إنترنت فائق السرعة؟ إليك الحل الأقوى والأكثر انتظاراً: GTA 5 LITE نسخه Port المعدلة والمخصصة للهواتف المتوسطة والضعيفة!
+
+تمت إعادة صياغة وهندسة هذه النسخة غير الرسمية (Native Port) من اللعبة الشهيرة لتناسب بيئة الهاتف تماماً، حيث تم ضغط ملفاتها بشكل مذهل لتقليص الحجم الهائل (من 100 جيجابايت+) إلى حجم صغير جداً ومناسب، دون التضحية بالمتعة وجوهر اللعبة الأصلي.
+
+أهم مميزات نسخة GTA 5 LITE (Port) للهواتف:
+⚙️ تخفيف الأداء وسرعة التشغيل (Ultra-Optimized): تم تصميم النسخة لتوفير أعلى عدد إطارات (FPS) ممكن، مع تقليل الضغط على المعالج والذاكرة العشوائية لتعمل بسلاسة حتى على الأجهزة ذات المواصفات المتوسطة.
+
+📦 حجم صغير جداً (Lite): بفضل الضغط المتقدم وحذف الملفات واللغات غير الضرورية، ستحصل على تجربة اللعبة الكاملة بحجم خفيف يناسب مساحة تخزين هاتفك.
+
+🎮 أزرار تحكم كاملة ومخصصة لشاشة اللمس: واجهة تحكم مرنة تظهر على الشاشة تتيح لك قيادة السيارات، إطلاق النار، الركض، والتنقل بكل سهولة وتوافق تام.
+
+🌆 عالم لوس سانتوس المفتوح: استكشف المدينة الضخمة، خض المطاردات الحماسية، وتجول بحرية تامة في شوارع لوس سانتوس مع تحسينات بصرية معدلة توازن بين الجودة والأداء.
+
+🚗 تحكم في الكثافة المرورية: تتيح لك النسخة إعدادات ذكية للتحكم في زحام الشوارع وعدد المارة (Pedestrians) لضمان عدم حدوث أي "لاغ" أو ارتفاع في حرارة الهاتف.
+
+🔊 تأثيرات صوتية أصلية: تم الاحتفاظ بكافة أصوات المحركات، والأسلحة، والاصطدامات، مع تحسين استهلاك المعالج للمحافظة على أداء اللعبة مستقراً.
+
+🎮 عِش مغامرة سرقة السيارات الكبرى الآن في جيبك، وانطلق في عالم الجريمة والإثارة بلا حدود مع هذه النسخة الخفيفة والمبهرة!`},
+ {t:'GTA SAN ANDREAS نسخة PORT',c:'games',img:'https://cdn.phototourl.com/anon/2026-12-02-fd3b5a27-fc36-424f-b8f9-321dfd83b550.png',link:'https://link-center.net/11067512/vDBSTRh7OTi9?share_origin=11067512%2FvDBSTRh7OTi9&utm_source=copy_url',v:3000,d:'قبل شهر',s:'2 GB',ver:'2.5',desc:'🎮 عودة الأسطورة! استمتع بتجربة GTA San Andreas PSP (نسخة Port غير الرسمية) على هاتفك بروح جهاز البلايستيشن المحمول الشهير!هل تبحث عن تجربة كلاسيكية لا تُنسى تجمع بين عالم Grand Theft Auto: San Andreas الأسطوري وطابع أزرار وأجواء PSP المحمولة؟ نسخة GTA San Andreas PSP Port تمنحك مغامرة CJ الشهيرة في شوارع لوس سانتوس، سان فييرو، ولاس فنتورا مع واجهة وأزرار تحكم مستوحاة من أجهزة PSP لتشعر بالحنين والإثارة في كل لحظة.   أبرز مميزات نسخة GTA San Andreas PSP (Port):🕹️ أزرار وتحكم بطابع PSP: تصميم مخصص للأزرار على الشاشة (مثل الدوائر والأسهم وأزرار التحكم الكلاسيكية) يمنحك إحساساً قريباً من أجهزة الألعاب المحمولة مع استجابة سريعة للقيادة والقتال والتنقل.   🌴 عالم مفتوح ضخم ومليء بالحياة: استكشف ثلاث مدن كبرى والريف والصحاري، نفّذ المهام القصصية المشوقة، وعيش حرية كاملة في الحركة والانطلاق.   🚗 تنوع هائل في المركبات والأسلحة: قد مختلف السيارات والدراجات النارية والطائرات، واستخدم تشكيلة واسعة من الأسلحة في مطاردات ومواجهات حماسية.⚡ أداء مناسب للهواتف: تجربة مصممة لتعمل بسلاسة على الهواتف وتمنحك متعة اللعب السريع دون تعقيد.🔥 نكهة نوستالجيا مميزة: دمج بين واحدة من أشهر ألعاب العالم المفتوح في التاريخ وبين طابع PSP الذي يعشقه الكثيرون.   🚀 انطلق في رحلة CJ الأسطورية من جديد، وسيطر على الشوارع في أي وقت ومن أي مكان مع نسخة GTA San Andreas PSP Port!'}
+];
+ITEMS.forEach(function(it,i){it.id=i});
+var CN={};CATS.forEach(function(c){CN[c.id]=c.n});
+var PER=9,cur='all',page=1,query='';
+
+function fmt(n){return n.toLocaleString('ar-EG')}
+function pic(it){
+ if(!it.img)return '<div class="ph">مكان الصورة</div>';
+ return '<img src="'+it.img+'" alt="" loading="lazy" onerror="this.outerHTML=\'<div class=ph>مكان الصورة</div>\'">';
+}
+function filtered(){
+ return ITEMS.filter(function(it){
+  return (cur=='all'||it.c==cur)&&(!query||(it.t+it.desc+CN[it.c]).toLowerCase().indexOf(query)>-1)
+ });
+}
+function render(){
+ document.getElementById('nav').innerHTML=CATS.map(function(c){return '<button class="'+(c.id==cur?'on':'')+'" onclick="setCat(\''+c.id+'\')">'+c.n+'</button>'}).join('');
+ var list=filtered(),pages=Math.max(1,Math.ceil(list.length/PER));if(page>pages)page=1;
+ var sl=list.slice((page-1)*PER,page*PER);
+ document.getElementById('secT').textContent=query?('نتائج البحث: '+query):(cur=='all'?'أحدث الإضافات':CN[cur]);
+ document.getElementById('grid').innerHTML=sl.length?sl.map(function(it){
+  return '<article class="card" onclick="openM('+it.id+')"><div class="thumb">'+pic(it)+'<span class="badge">'+CN[it.c]+'</span></div><div class="cb"><h3>'+it.t+'</h3><div class="meta"><span>⬇ '+fmt(it.v)+'</span><span>🕒 '+it.d+'</span><span>💾 '+it.s+'</span></div><p>'+it.desc+'</p></div></article>';
+ }).join(''):'<div class="empty">لا توجد نتائج مطابقة.</div>';
+ var pg='';if(pages>1){for(var i=1;i<=pages;i++)pg+='<button class="'+(i==page?'on':'')+'" onclick="page='+i+';render();scrollTo({top:0,behavior:\'smooth\'})">'+i+'</button>'}
+ document.getElementById('pager').innerHTML=pg;
+}
+function side(){
+ var top=ITEMS.slice().sort(function(a,b){return b.v-a.v}).slice(0,5);
+ document.getElementById('top').innerHTML=top.map(function(it,i){return '<div class="top-item" onclick="openM('+it.id+')"><span class="n">'+(i+1)+'</span><div class="th">'+pic(it)+'</div><div><h4>'+it.t+'</h4><small>⬇ '+fmt(it.v)+'</small></div></div>'}).join('');
+ document.getElementById('cats').innerHTML=CATS.map(function(c){var n=c.id=='all'?ITEMS.length:ITEMS.filter(function(i){return i.c==c.id}).length;return '<button onclick="setCat(\''+c.id+'\')"><span>'+c.n+'</span><em>'+n+'</em></button>'}).join('');
+}
+function setCat(id){cur=id;page=1;query='';document.getElementById('q').value='';render()}
+function doSearch(){query=document.getElementById('q').value.trim().toLowerCase();cur='all';page=1;render()}
+function openM(id){
+ var it=ITEMS[id];
+ document.getElementById('md').innerHTML='<button class="x" onclick="closeM()">✕</button><div class="hd">'+pic(it)+'</div><div class="bd"><h2>'+it.t+'</h2><div class="tags"><span>'+CN[it.c]+'</span></div><p style="color:var(--mut);margin-top:10px;white-space:pre-line">'+it.desc+'</p><div class="info"><div>الحجم<b>'+it.s+'</b></div>'+(it.ver?'<div>الإصدار<b>'+it.ver+'</b></div>':'')+'<div>التحميلات<b>'+fmt(it.v)+'</b></div><div>تاريخ النشر<b>'+it.d+'</b></div></div><div class="acts"><a class="btn p" href="'+it.link+'" target="_blank" rel="noopener">⬇ '+(it.lbl||'تحميل')+'</a>'+(it.link2?'<a class="btn p" href="'+it.link2+'" target="_blank" rel="noopener">⬇ '+(it.lbl2||'تحميل 2')+'</a>':'')+'<button class="btn s" onclick="closeM()">رجوع</button></div></div>';
+ document.getElementById('ov').classList.add('on');
+}
+function closeM(){document.getElementById('ov').classList.remove('on');document.getElementById('md').innerHTML=''}
+addEventListener('keydown',function(e){if(e.key=='Escape')closeM()});
+render();side();
+</script>
+</body>
+</html>
